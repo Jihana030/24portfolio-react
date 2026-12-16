@@ -483,23 +483,23 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
+  align-items: start;
   padding: 20px;
 }
 #curriculum_wrap .profile_img {
   width: calc(30% - 10px);
-  height: 100%;
   padding-right: 10px;
+  overflow: hidden;
 }
 #curriculum_wrap .profile_img img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 500px;
   object-fit: contain;
 }
 #curriculum_wrap .info_list {
   width: calc(70% - 10px);
   padding-left: 10px;
-  margin-top: 10px;
   border-left: 1px solid var(--main-white);
 }
 #curriculum_wrap.light .info_list {
@@ -514,7 +514,10 @@
 }
 #curriculum_wrap .info_list ul {
   font-size: 18px;
-  margin: 10px 0;
+  padding: 10px 0;
+  &:last-child {
+    margin-bottom: 10px;
+  }
 }
 #curriculum_wrap .info_list ul li {
   margin: 5px;
@@ -555,7 +558,6 @@
   align-items: flex-start;
 }
 #curriculum_wrap .info_list .certificate ul li {
-  border-bottom: 1px solid var(--main-white);
   padding-bottom: 5px;
 }
 #curriculum_wrap.light .info_list .certificate ul li {
@@ -568,7 +570,6 @@
   align-items: flex-start;
 }
 #curriculum_wrap .info_list .study ul li {
-  border-bottom: 1px solid var(--main-white);
   padding-bottom: 5px;
 }
 #curriculum_wrap.light .info_list .study ul li {

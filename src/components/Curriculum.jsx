@@ -1,8 +1,9 @@
 import React from "react";
-import Profile from "../assets/img/profile.jpg";
+import Profile from "../assets/img/profile_update02.jpg";
 import Title from "./Title";
 import OlderTime from "./OlderTime";
 import { useLightMode } from "./ModeContext";
+import careerData from "../data/careerData";
 
 function Curriculum() {
   const { isLightMode } = useLightMode();
@@ -19,11 +20,13 @@ function Curriculum() {
               경력
               <OlderTime />
             </h2>
-            <ul>
-              <li className="name">스피드옥션</li>
-              <li className="day">23.05.04 ~ 24.07.31</li>
-              <li className="job">퍼블리셔, 웹디자인</li>
-            </ul>
+            {careerData.map(career => (
+              <ul key={`${career.company} - ${career.start}`}>
+                <li className="name">{career.company}</li>
+                <li className="day">{career.start.replaceAll('-', '.')} ~ {career.end?.replaceAll('-', '.') || '재직 중'}</li>
+                <li className="job">{career.job}</li>
+              </ul>
+            ))}
           </div>
           <div className="tool">
             <h2>Tool</h2>
@@ -31,10 +34,14 @@ function Curriculum() {
               <li>HTML</li>
               <li>CSS</li>
               <li>JavaScript</li>
+              <li>TypeScript</li>
               <li>React</li>
               <li>Firebase</li>
+              <li>supabase</li>
+              <li>vercel</li>
               <li>Git</li>
               <li>Github</li>
+              <li>shadcn</li>
               <li>Photoshop</li>
               <li>Illustrator</li>
               <li>Figma</li>

@@ -28,7 +28,7 @@ img {
 }
 
 .App {
-    font-family: "ONE-Mobile-Title", "GmarketSansMedium";
+    font-family: 'Pretendard', "ONE-Mobile-Title", "GmarketSansMedium", sans-serif;
     font-size: 16px;
     line-height: 1;
     letter-spacing: 0;
