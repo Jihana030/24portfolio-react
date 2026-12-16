@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import profileImg from "../assets/img/profile.jpg";
+import profileImg from "../assets/img/profile_update.jpg";
 import Player from "./Player";
 import Subtitle from "./Subtitle";
 import { useLightMode } from "./ModeContext";

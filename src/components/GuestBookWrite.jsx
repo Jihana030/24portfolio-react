@@ -18,10 +18,9 @@ function GuestBookWrite() {
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    let result;
     try {
       const ref = collection(db, "guest");
-      result = await addDoc(ref, { //eslint-disable-line no-unused-vars
+      await addDoc(ref, {
         name: userName,
         detail: detail,
         time: Timestamp.fromDate(new Date()),

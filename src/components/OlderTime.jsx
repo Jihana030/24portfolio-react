@@ -1,14 +1,15 @@
 import React from "react";
+import careerData from "../data/careerData";
 function OlderTime() {
-  const nowDate = new Date();
-  const nowYear = nowDate.getFullYear();
-  const nowMonth = nowDate.getMonth() + 1;
-  const firstYear = 2023;
-  const firstMonth = 5;
-  const lastYear = 2024;
-  const lastMonth = 7;
-  const year = lastYear - firstYear;
-  const month = lastMonth - firstMonth;
+  const totalMonths = careerData.reduce((total, career) => {
+    const start = new Date(career.start);
+    const end = career.end ? new Date(career.end) : new Date();
+    const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()) + 1;
+    return total + months;
+  }, 0);
+
+  const year = Math.floor(totalMonths / 12);
+  const month = totalMonths % 12;
 
   return (
     <span>
